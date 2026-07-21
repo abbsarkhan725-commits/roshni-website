@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshni — Our Love Story</title>
+<meta name="description" content="A love story, written for Roshni.">
+
+<!-- Google Fonts: Poppins for UI, Great Vibes for romantic script headlines -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background canvas layers: stars + falling petals + cursor hearts, all drawn behind content -->
+  <canvas id="stars-canvas"></canvas>
+  <canvas id="petals-canvas"></canvas>
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- Floating music control, always accessible -->
+  <button id="music-toggle" class="music-toggle" aria-label="Play or pause background music">
+    <span class="music-icon">♪</span>
+    <span class="music-label">Play music</span>
+  </button>
+  <!-- Replace the src below with your own romantic track -->
+  <audio id="bg-music" loop preload="none">
+    <source src="" type="audio/mpeg">
+  </audio>
+
+  <!-- Minimal floating nav for smooth scrolling between sections -->
+  <nav class="dot-nav" aria-label="Section navigation">
+    <a href="#hero" class="dot active" data-label="Home"></a>
+    <a href="#reasons" class="dot" data-label="Reasons"></a>
+    <a href="#timeline" class="dot" data-label="Our Story"></a>
+    <a href="#surprise" class="dot" data-label="Surprise"></a>
+    <a href="#final" class="dot" data-label="Forever"></a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="section hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="eyebrow-script">a love story, still being written</p>
+      <h1 id="typewriter" class="typewriter" aria-live="polite"></h1>
+      <span id="typewriter-cursor" class="typewriter-cursor">|</span>
+      <a href="#reasons" class="cta-button">
+        <span>Start Our Love Story</span>
+        <span class="cta-heart">❤</span>
+      </a>
+    </div>
+    <div class="scroll-hint">
+      <span></span>
+      <p>scroll</p>
+    </div>
+  </section>
+
+  <!-- ============ 100 REASONS ============ -->
+  <section id="reasons" class="section reasons-section">
+    <p class="section-eyebrow">a list that keeps growing</p>
+    <h2 class="section-title">100 Reasons I Love You, Roshni</h2>
+    <p class="section-sub">Every card is a small truth. Scroll to reveal them all.</p>
+
+    <!-- Cards are generated from the `reasons` array in script.js — edit that array to change the text -->
+    <div id="reasons-grid" class="reasons-grid"></div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline" class="section timeline-section">
+    <p class="section-eyebrow">how we got here</p>
+    <h2 class="section-title">Our Story So Far</h2>
+
+    <!-- EDIT ME: change dates/text for each .timeline-item to match your real story -->
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-panel">
+          <span class="timeline-date">The Beginning</span>
+          <h3>The First Hello</h3>
+          <p>The moment our paths crossed — the start of everything that mattered after.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-panel">
+          <span class="timeline-date">Falling</span>
+          <h3>When I Knew</h3>
+          <p>Somewhere between one conversation and the next, I stopped wanting to be anywhere else.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-panel">
+          <span class="timeline-date">Us</span>
+          <h3>Choosing Each Other</h3>
+          <p>Every day since has been a quiet, deliberate choice — and I'd choose you again and again.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-panel">
+          <span class="timeline-date">Now</span>
+          <h3>Today</h3>
+          <p>Still learning you, still choosing you, still grateful for you.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content glass-panel">
+          <span class="timeline-date">Always</span>
+          <h3>What's Next</h3>
+          <p>Every future chapter I imagine — you're in all of them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SURPRISE ============ -->
+  <section id="surprise" class="section surprise-section">
+    <p class="section-eyebrow">one more thing</p>
+    <h2 class="section-title">I Have a Surprise for You</h2>
+    <button id="surprise-btn" class="surprise-button">
+      <span>Click Me</span>
+      <span class="cta-heart">❤</span>
+    </button>
+  </section>
+
+  <!-- Love letter modal, opened by the surprise button -->
+  <div id="letter-modal" class="letter-modal" aria-hidden="true">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="letter-envelope-wrap">
+      <button id="letter-close" class="letter-close" aria-label="Close letter">&times;</button>
+      <div class="letter-paper glass-panel">
+        <p class="letter-heading">My Dearest Roshni,</p>
+        <!-- EDIT ME: write your own letter here -->
+        <p class="letter-body">
+          If you're reading this, it means the surprise worked — and I'm probably smiling
+          somewhere thinking about your face right now. I built this whole little world
+          just to say what I mean every day but never quite say enough: you make my life
+          brighter, softer, and so much more beautiful just by being in it. Thank you for
+          choosing me, for laughing with me, and for being the safest, warmest place I know.
+        </p>
+        <p class="letter-signature">Forever yours ❤</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FINAL MESSAGE ============ -->
+  <section id="final" class="section final-section">
+    <div class="final-glow"></div>
+    <h2 class="final-message">
+      No matter where life takes us, you'll always be my favorite person.<br>
+      I love you forever, <span class="final-name">Roshni</span>. <span class="final-heart">❤</span>
+    </h2>
+  </section>
+
+  <footer class="site-footer">
+    <p>Made with ❤ for Roshni</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
